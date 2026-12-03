@@ -604,3 +604,10 @@ body {
 .theory-rate b.plus { color: #2e9e5b; }
 .theory-rate b.minus { color: #d24141; }
 .theory-rate span { font-size: 11px; color: #999; }
+
+/* 高速消化中：残り回数が流れるように減っていく */
+.fast-skipping .rush-sub span { display: inline-block; min-width: 1.6em; text-align: center; color: #fff; text-shadow: 0 0 10px #ff9900, 0 0 20px #ff9900; animation: fast-skip-blur 0.12s linear infinite; }
+.fast-skipping .rush-title::after { content: '高速消化中…'; display: block; font-size: 14px; letter-spacing: 2px; color: #ff9900; animation: fast-skip-blink 0.5s steps(2) infinite; }
+@keyframes fast-skip-blur { 0% { transform: translateY(-2px); } 50% { transform: translateY(2px); } 100% { transform: translateY(-2px); } }
+@keyframes fast-skip-blink { 50% { opacity: 0.3; } }
+@media (prefers-reduced-motion: reduce) { .fast-skipping .rush-sub span, .fast-skipping .rush-title::after { animation: none; } }
