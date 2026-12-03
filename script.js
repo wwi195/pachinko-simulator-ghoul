@@ -47,6 +47,7 @@ function consumeSpinCost() {
     game.toushi   += units * 1000;
     game.mochiDama = units * 250 - shortfall;
   }
+  Complete.update();
 }
 
 function addBalls(n) {
@@ -348,6 +349,7 @@ function handleTaiten() {
 }
 
 function resetGame() {
+  Complete.reset();
   game.state           = 'normal_idle';
   game.mode            = 'normal';
   game.spinRate        = DEFAULT_SPIN_RATE;
@@ -540,6 +542,7 @@ function render() {
   renderRushStats();
   renderHitGraph();
   renderSlumpGraph();
+  Complete.update();
 }
 
 function renderHeader() {
@@ -932,3 +935,9 @@ function renderLog() {
 }
 
 render();
+
+// コンプリート機能：差玉（実質）= 持ち玉 − 投資した玉
+Complete.setup({
+  getDiff: () => game.mochiDama - game.toushi / 4,
+  onRestart: () => resetGame(),
+});
