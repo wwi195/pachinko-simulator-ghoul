@@ -611,3 +611,7 @@ body {
 @keyframes fast-skip-blur { 0% { transform: translateY(-2px); } 50% { transform: translateY(2px); } 100% { transform: translateY(-2px); } }
 @keyframes fast-skip-blink { 50% { opacity: 0.3; } }
 @media (prefers-reduced-motion: reduce) { .fast-skipping .rush-sub span, .fast-skipping .rush-title::after { animation: none; } }
+
+/* ST中のボタン：上段 1回転・高速消化／下段 10回転・スキップ */
+.rush-spin-btns.grid4 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; max-width: 320px; }
+.rush-spin-btns.grid4 .btn-rush-spin { width: 100%; }

@@ -268,7 +268,19 @@ const FAST_SKIP_FULL_MS = 3000;
 const FAST_SKIP_SPIN_MS = FAST_SKIP_FULL_MS / (RUSH_ST_COUNT - FAST_SKIP_STOP_AT);
 let fastSkipping = false;
 
+// スキップ：当たりか残り10回まで一瞬で飛ぶ
 function handleRushSkip() {
+  if (fastSkipping) return;
+  for (;;) {
+    if (runRushSpin({ silent: true })) return;
+    if (game.rush.stRemaining <= FAST_SKIP_STOP_AT) {
+      setState('rush_idle');
+      return;
+    }
+  }
+}
+
+function handleRushFast() {
   if (fastSkipping || game.rush.stRemaining <= FAST_SKIP_STOP_AT) return;
   fastSkipping = true;
   const screen = document.querySelector('#main-screen .screen');
@@ -730,10 +742,11 @@ function buildScreen(state) {
         <p class="chain-label">${game.rush.chainCount + 1}連チャン中</p>
         <p class="rush-title">3000ﾗｯｷｰﾄﾘｶﾞｰ</p>
         <p class="rush-sub">ST残り <span id="st-remaining-num">${game.rush.stRemaining}</span> 回</p>
-        <div class="rush-spin-btns">
+        <div class="rush-spin-btns grid4">
           <button class="btn-rush-spin" onclick="handleRushSpin()">1回転</button>
+          <button class="btn-rush-spin skip" ${skipDisabled ? 'disabled' : 'onclick="handleRushFast()"'}>高速消化</button>
           <button class="btn-rush-spin" onclick="handleRushSpin10()">10回転</button>
-          <button class="btn-rush-spin skip" ${skipDisabled ? 'disabled' : 'onclick="handleRushSkip()"'}>高速消化</button>
+          <button class="btn-rush-spin skip" ${skipDisabled ? 'disabled' : 'onclick="handleRushSkip()"'}>スキップ</button>
         </div>
         <p class="prob-hint">大当たり確率 1/95.3</p>
         <button class="btn-taiten" onclick="handleTaiten()">退店する</button>
