@@ -188,13 +188,23 @@ function handleChargeContinue() {
 }
 
 function handleAfterChargeLt() {
-  enterRush();
+  enterRush({ label: 'チャージ', nominal: 300, actual: 280 });
   setState('rush_idle');
 }
 
 function backToNormal() {
   game.mode = 'normal';
   setState('normal_idle');
+}
+
+// 初当たり（図柄揃い1500／チャージ300）を含めた、この連チャンの総獲得出玉（表示出玉）
+function rushTotalNominal() {
+  const entry = game.rushEntryBonus ? game.rushEntryBonus.nominal : 0;
+  return entry + game.rush.nominalBalls;
+}
+
+function rushTotalHtml() {
+  return `<p class="chain-label">総獲得 ${rushTotalNominal().toLocaleString()}個</p>`;
 }
 
 function enterRush(entryBonus = null) {
@@ -740,6 +750,7 @@ function buildScreen(state) {
       const skipDisabled = game.rush.stRemaining <= 10;
       return `<div class="screen">
         <p class="chain-label">${game.rush.chainCount + 1}連チャン中</p>
+        ${rushTotalHtml()}
         <p class="rush-title">3000ﾗｯｷｰﾄﾘｶﾞｰ</p>
         <p class="rush-sub">ST残り <span id="st-remaining-num">${game.rush.stRemaining}</span> 回</p>
         <div class="rush-spin-btns grid4">
@@ -758,6 +769,7 @@ function buildScreen(state) {
       return `<div class="screen">
         <p class="result-sub">${game.pending.spinsThisCycle}回転で当選</p>
         <p class="chain-label">${game.rush.chainCount + 1}連チャン中</p>
+        ${rushTotalHtml()}
         <div class="vibun-box rush-box">
           <p class="bonus-main ${isBig ? 'premium' : 'standard'}">HYPER喰種BONUS ${isBig ? '6000' : '3000'}</p>
           <p class="bonus-sub">＋${isBig ? '5,600' : '2,800'}球獲得</p>
@@ -781,7 +793,7 @@ function buildScreen(state) {
       const lines = [];
       if (bonus) {
         lines.push(`<div class="result-row">
-          <span class="rr-label">初当たり${bonus.nominal}</span>
+          <span class="rr-label">${bonus.label === 'チャージ' ? 'チャージ' : '初当たり'}${bonus.nominal}</span>
           <span class="rr-val">×1回</span>
         </div>`);
       }
